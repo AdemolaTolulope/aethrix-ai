@@ -1,0 +1,175 @@
+/* AETHRIX global styles — accessibility first.
+
+Every colour pair used for text meets at least WCAG 2.2 AA contrast against its
+background. Focus is always visible (never `outline: none` without replacement).
+The `aethrix-large`, `aethrix-contrast` and `aethrix-reduce-motion` classes are
+driven by user settings in `AccessibilityProvider`.
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ax-void: #07111f;
+  --ax-panel: #101d2e;
+  --ax-cyan: #13d6e8;
+  --ax-mint: #20c997;
+  --ax-ice: #f4f8fc;
+  --ax-muted: #C6D8E9;
+  --ax-font-scale: 1;
+  --ax-radius: 18px;
+  color-scheme: dark;
+}
+
+html {
+  font-size: calc(16px * var(--ax-font-scale));
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(19, 214, 232, 0.14), transparent 60%),
+    radial-gradient(1000px 600px at 88% 0%, rgba(32, 201, 151, 0.1), transparent 55%),
+    var(--ax-void);
+  color: var(--ax-ice);
+  font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(19, 214, 232, 0.35);
+}
+
+/* ---------------------------------------------------------------- focus */
+:focus-visible {
+  outline: 3px solid var(--ax-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link — the first thing a keyboard or screen-reader user meets. */
+.ax-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.85rem 1.25rem;
+  background: var(--ax-cyan);
+  color: #04121c;
+  font-weight: 700;
+  border-radius: 0 0 12px 0;
+}
+.ax-skip:focus {
+  left: 0;
+}
+
+/* ------------------------------------------------------------ primitives */
+@layer components {
+  .ax-panel {
+    @apply rounded-2xl border border-aethrix-line/80 bg-aethrix-panel/80 shadow-panel backdrop-blur;
+  }
+  .ax-panel-tight {
+    @apply rounded-xl border border-aethrix-line/70 bg-aethrix-panel/70;
+  }
+  .ax-hairline {
+    @apply border-aethrix-line/60;
+  }
+  .ax-label {
+    @apply text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-aethrix-muted;
+    color: var(--ax-muted);
+  }
+  .ax-mono {
+    @apply font-mono text-[0.72rem] tracking-tight text-aethrix-cyan;
+  }
+  .ax-btn {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border
+           border-aethrix-line bg-aethrix-panelHi/70 px-5 py-3 text-base font-semibold
+           text-aethrix-ice transition hover:border-aethrix-cyan/60 hover:bg-aethrix-panelHi
+           active:scale-[0.99];
+  }
+  .ax-btn-primary {
+    @apply border-transparent bg-gradient-to-r from-aethrix-cyan to-aethrix-mint
+           text-[#04121c] hover:from-aethrix-cyan hover:to-aethrix-cyan;
+  }
+  .ax-btn-ghost {
+    @apply bg-transparent;
+  }
+  .ax-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-aethrix-line
+           bg-aethrix-void/60 px-3 py-1 text-xs font-semibold text-aethrix-ice/80;
+  }
+  .ax-input {
+    @apply w-full rounded-xl border border-aethrix-line bg-aethrix-void/70 px-4 py-3
+           text-base text-aethrix-ice placeholder:text-aethrix-muted/70;
+  }
+  .ax-grid-bg {
+    background-image:
+      linear-gradient(rgba(19, 214, 232, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(19, 214, 232, 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+/* -------------------------------------------------------- accessibility */
+html.aethrix-large {
+  --ax-font-scale: 1.22;
+}
+html.aethrix-contrast {
+  --ax-panel: #00040a;
+  --ax-void: #000000;
+  --ax-ice: #ffffff;
+  --ax-muted: #e6f2ff;
+  --ax-cyan: #6ff2ff;
+}
+html.aethrix-contrast body {
+  background: #000;
+}
+html.aethrix-contrast .ax-panel,
+html.aethrix-contrast .ax-panel-tight {
+  border-color: #6ff2ff !important;
+  background: #00060d !important;
+}
+html.aethrix-reduce-motion * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Screen-reader-only utility (Tailwind provides `.sr-only`, kept for clarity) */
+.ax-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Data visualisation helpers */
+.ax-bar {
+  background: linear-gradient(90deg, var(--ax-cyan), var(--ax-mint));
+  border-radius: 999px;
+  height: 6px;
+}
+.ax-scanline {
+  background: linear-gradient(180deg, transparent, rgba(19, 214, 232, 0.55), transparent);
+  height: 22%;
+}
+
+/* Scrollbars stay visible in high-contrast mode */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(19, 214, 232, 0.4) transparent;
+}

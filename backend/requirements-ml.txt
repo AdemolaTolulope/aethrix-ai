@@ -1,0 +1,10 @@
+# Optional heavy inference stack (install only where a GPU/CPU budget exists)
+torch>=2.4
+torchvision>=0.19
+ultralytics>=8.3
+transformers>=4.46
+opencv-python-headless>=4.10
+paddleocr>=2.8
+scikit-learn>=1.5
+scipy>=1.14
+pandas>=2.2
