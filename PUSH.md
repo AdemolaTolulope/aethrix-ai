@@ -1,51 +1,45 @@
-# Publishing this repository (one-time, 60 seconds)
+# Publishing record
 
-The code is committed locally and ready. The GitHub token supplied could **create**
-the repository and read its metadata, but every write was refused:
+**Status: published ✅**
 
-```
-PUT  /repos/.../contents/.probe        → 403 Resource not accessible by personal access token
-POST /repos/.../git/refs               → 403 Resource not accessible by personal access token
-PATCH /repos/...                       → 403 Resource not accessible by personal access token
-```
+| Step | Result |
+|---|---|
+| Repository | <https://github.com/AdemolaTolulope/aethrix-ai> (public, default branch `main`) |
+| Files pushed | 102 tracked files, verified against the GitHub tree API |
+| Token permissions | contents: write confirmed (a `.probe` write returned `201`, then was removed) |
+| CI (`ci.yml`) | ✅ success — backend tests on 3.11 and 3.12, frontend typecheck + build |
+| Pages (`deploy-pages.yml`) | ✅ success — site published |
+| Live demo | <https://ademolatolulope.github.io/aethrix-ai/> (HTTP 200, assets 200, hash deep links work) |
+| Browser smoke test | ✅ zero JavaScript errors; street flow labels itself `illustrative` and states it cannot confirm crossing safety |
 
-That is not a code problem. A fine-grained token only reaches the repositories that
-were **selected when it was created** — and `aethrix-ai` was created afterwards, so it
-is not in that list yet.
+## Enablement details
 
-## Fix it in three clicks
+- Pages was created via `POST /repos/{owner}/{repo}/pages` with `build_type: workflow`.
+- The deploy workflow also carries `enablement: true`, so it self-heals if Pages is ever
+  switched off.
+- `dist/404.html` and `.nojekyll` are generated during the build so hash routes and
+  asset paths resolve on a static host.
 
-1. Open <https://github.com/settings/personal-access-tokens> and click the token.
-2. **Repository access** → either *All repositories*, or *Only select repositories* and add
-   `AdemolaTolulope/aethrix-ai`.
-3. **Permissions → Repository permissions**:
-   - **Contents: Read and write** ← the essential one
-   - **Workflows: Read and write** ← needed because this repo contains `.github/workflows/`
-   - **Pages: Read and write** *(optional, lets the deploy job enable Pages itself)*
-   - **Metadata: Read** is added automatically.
-4. **Save**, then paste the token back into the chat. The push takes seconds and I will
-   verify every file and every URL afterwards.
+## Re-publishing
 
-> Classic tokens instead of fine-grained? Tick the `repo` and `workflow` scopes.
-
-## Or push it yourself
-
-Unzip `aethrix-ai-source.zip` (or clone from `aethrix-ai.bundle`), then:
+Any push to `main` triggers both workflows:
 
 ```bash
-cd aethrix-ai
-git remote add origin https://github.com/AdemolaTolulope/aethrix-ai.git
-git branch -M main
-git push -u origin main
+git add -A && git commit -m "feat: ..." && git push
 ```
 
-Then enable the live demo: **Settings → Pages → Source: GitHub Actions**. The workflow
-`.github/workflows/deploy-pages.yml` publishes the static build automatically, and the
-demo appears at <https://ademolatolulope.github.io/aethrix-ai/>.
+Watch them at <https://github.com/AdemolaTolulope/aethrix-ai/actions>.
 
-## After the push, verify
+## Connecting a real backend later
+
+The static build uses the in-browser engine because no API is reachable. To switch it to
+a hosted FastAPI instance, rebuild with:
 
 ```bash
-gh repo view AdemolaTolulope/aethrix-ai --web
-curl -s https://api.github.com/repos/AdemolaTolulope/aethrix-ai | grep -E '"size"|"default_branch"'
+cd frontend
+VITE_API_BASE=https://your-api.onrender.com VITE_ROUTER=browser VITE_BASE_PATH=/ npm run build
 ```
+
+Then confirm `GET https://your-api.onrender.com/api/v1/system/capabilities` reports
+`vision: ready` before telling anyone the live models are on. The header badge will read
+`api live` only when that is genuinely true.

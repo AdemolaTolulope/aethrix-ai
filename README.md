@@ -12,7 +12,8 @@ ecosystem for blind and low-vision people.
 Built for the **Data Science Nigeria AI for Visually Impaired Hackathon 2026**.
 
 [![CI](https://github.com/AdemolaTolulope/aethrix-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/AdemolaTolulope/aethrix-ai/actions/workflows/ci.yml)
-[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-13D6E8)](https://ademolatolulope.github.io/aethrix-ai/)
+[![Live demo](https://img.shields.io/badge/live%20demo-aethrix--ai-13D6E8)](https://ademolatolulope.github.io/aethrix-ai/)
+[![Repo](https://img.shields.io/badge/repo-aethrix--ai-101D2E)](https://github.com/AdemolaTolulope/aethrix-ai)
 [![License: MIT](https://img.shields.io/badge/license-MIT-20C997)](LICENSE)
 [![Tests](https://img.shields.io/badge/backend%20tests-36%20passing-20C997)](#testing)
 [![Accessibility](https://img.shields.io/badge/WCAG-2.2%20AA%20principles-13D6E8)](#accessibility)
@@ -74,6 +75,15 @@ and a **Guided Demonstration** runner (`/demo`) with six scripted scenarios.
 | ![ReadX](docs/screenshots/06-readx.png) | ![Evaluation](docs/screenshots/10-evaluation.png) |
 
 Full set in [`docs/screenshots/`](docs/screenshots).
+
+### Try it now
+
+**▶ <https://ademolatolulope.github.io/aethrix-ai/>** — no install, no account.
+
+That build runs with no backend, so it uses the in-browser illustrative engine and the
+header badge reads `offline demo`. Every result is tagged `illustrative`. To see the same
+interface backed by the FastAPI service and real models, run the two commands under
+[Quick start](#quick-start).
 
 ## Quick start
 
@@ -236,9 +246,10 @@ Six scenarios, scripted for a seven-minute slot, in [`docs/DEMO.md`](docs/DEMO.m
 
 ## Deployment
 
-- **Frontend:** Vercel / Netlify (clean URLs) or GitHub Pages (static, hash routing).
-  The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` publishes the demo
-  automatically on every push to `main`.
+- **Frontend:** GitHub Pages — **live at <https://ademolatolulope.github.io/aethrix-ai/>**.
+  Published automatically by `.github/workflows/deploy-pages.yml` on every push to `main`
+  (Pages enabled, deployment verified, `CI` green). Vercel/Netlify configs are included for
+  clean-URL hosting.
 - **Backend:** Render / Fly / Railway via `backend/render.yaml` and the included `Dockerfile`.
 - Health checks: `GET /api/v1/system/health`, `GET /api/v1/system/capabilities`.
 - The demonstration works with **no** premium AI services configured.
@@ -289,6 +300,17 @@ aethrix-ai/
 Contributions are welcome, particularly from blind and low-vision users, orientation and
 mobility specialists, Nigerian language speakers and accessibility researchers. Read
 [`CONTRIBUTING.md`](CONTRIBUTING.md) first — the safety and honesty rules are not negotiable.
+
+## Status
+
+| Check | Result |
+|---|---|
+| Repository | <https://github.com/AdemolaTolulope/aethrix-ai> · public · 102 tracked files |
+| CI | ✅ backend suite (Python 3.11 + 3.12) and frontend typecheck/build |
+| Pages deployment | ✅ live, assets served, deep links verified in a headless browser |
+| Public demo smoke test | ✅ zero JS errors · street flow returns the limitation statement · no affirmative safety claim |
+| Backend tests | ✅ 36/36 |
+| Hosted model endpoint | ⬜ not deployed — run the API yourself with [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
 
 ## Licence
 
